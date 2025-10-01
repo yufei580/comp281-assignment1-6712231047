@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Canvas Scene</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #eee;
+    }
+    canvas {
+      border: 2px solid rgb(0, 0, 0);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="myCanvas" width="700" height="500"></canvas>
+
+  <script>
+    const canvas = document.getElementById("myCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let sunX = 100;  
+    let sunY = 80; 
+
+    function drawScene() {
+    
+
+      // ===== ท้องฟ้า =====
+      ctx.fillStyle = "#87CEEB";
+      ctx.fillRect(0, 0, 700, 500);
+
+       // ===== ภูเขา =====
+      ctx.fillStyle = "#32CD32";
+      ctx.beginPath();
+      ctx.moveTo(0, 250);
+      ctx.quadraticCurveTo(185, 100, 350, 250);
+      ctx.quadraticCurveTo(525, 100, 700, 250);
+      ctx.lineTo(0, 250);
+      ctx.closePath();
+      ctx.fill();
+
+      // ===== พระอาทิตย์ =====
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, 45, 0, Math.PI * 2);
+      ctx.fillStyle = "yellow";
+      ctx.fill();
+
+      // ===== ทุ่งหญ้า =====
+      ctx.fillStyle = "green";
+      ctx.fillRect(0, 250, 700, 250);
+
+      // ===== แม่น้ำ =====
+      ctx.fillStyle = "#87CEEB";
+      ctx.fillRect(250, 250, 180, 300);
+
+      // ===== ต้นไม้ =====
+      ctx.fillStyle = "saddlebrown";
+      ctx.fillRect(100, 350, 20, 60);
+
+      ctx.beginPath();
+      ctx.arc(110, 330, 30, 0, Math.PI * 2);
+      ctx.fillStyle = "darkgreen";
+      ctx.fill();
+
+      // ===== บ้าน =====
+      ctx.fillStyle = "peru";
+      ctx.fillRect(500, 350, 100, 80);
+
+      ctx.beginPath();
+      ctx.moveTo(490, 350);
+      ctx.lineTo(550, 300);
+      ctx.lineTo(610, 350);
+      ctx.closePath();
+      ctx.fillStyle = "sienna";
+      ctx.fill();
+
+      ctx.fillStyle = "black";
+      ctx.fillRect(540, 380, 30, 50);
+    }
+
+    function update() {
+      // เคลื่อนพระอาทิตย์อย่างเดียว
+      sunX += 0.5; 
+      if (sunX > canvas.width + 40) sunX = -40;
+
+      drawScene();
+      requestAnimationFrame(update);
+    }
+
+    update();
+  </script>
+</body>
+</html>
